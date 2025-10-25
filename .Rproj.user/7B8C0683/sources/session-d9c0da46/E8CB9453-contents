@@ -1,0 +1,19 @@
+library(forcats)
+library(ggplot2)
+diamonds$cut <- fct_rev(diamonds$cut)
+p <- ggplot(diamonds, aes(x = carat, y = price, color = cut)) +
+  geom_point(alpha = 0.4, size = 1.5) +
+  scale_x_continuous(limits = c(0, 5), breaks = 0:5, name = "Carat") +
+  scale_y_continuous(limits = c(0, 15000),
+                     breaks = c(0, 5000, 10000, 15000),
+                     name = "Price ($)") +
+  labs(title = "Price and Carat of Diamonds, by Cut", color = "Cut") +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(),
+    legend.position = "right"
+  )+
+   guides(color = guide_legend(reverse = TRUE))
+print(p)
+ggsave("diamonds_price_carat_by_cut.png", plot = p,
+       width = 13, height = 8, units = "in", dpi = 300)
